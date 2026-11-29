@@ -1,11 +1,30 @@
-from machine import Pin, Timer
+from machine import Pin
+import time
 
-led = Pin(15, Pin.OUT)
-timer = Timer()
+red = Pin(13, Pin.OUT)
+yellow = Pin(12, Pin.OUT)
+green = Pin(11, Pin.OUT)
 
 
 def blink(timer):
-    led.toggle()
+    red.toggle()
+    yellow.toggle()
+    green.toggle()
+
+def trafficLight():
+    green.on()
+    yellow.off()
+    red.off()
+    time.sleep(0.5)
+    green.off()
+    yellow.on()
+    red.off()
+    time.sleep(0.5)
+    green.off()
+    yellow.off()
+    red.on()
+    time.sleep(0.5)
 
 
-timer.init(freq=2.5, mode=Timer.PERIODIC, callback=blink)
+while True:
+    trafficLight()
